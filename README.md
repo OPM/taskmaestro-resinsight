@@ -69,7 +69,7 @@ old convention of scanning `~/.taskmaestro/workflows`.
 ## Included operations
 
 The package includes tasks for launching, connecting to, and exiting ResInsight; opening,
-saving, and closing projects; loading cases, properties, surfaces, and well paths; creating
+saving, and closing projects; loading cases, properties, surfaces, polygons, and well paths; creating
 and configuring grid views; and creating or exporting well completions.
 
 ## Running tests

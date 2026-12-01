@@ -14,6 +14,6 @@ class OpenProject(Task[OpenProjectInput, RipsInstance]):
 
     def run(self, input: OpenProjectInput, ctx: ExecutionContext) -> RipsInstance:
         ctx.logger.info("Opening ResInsight project from '%s'", input.path)
-        input.resinsight.value.project.open(input.path)
+        input.resinsight.value.project.open(str(input.path))
         ctx.logger.info("Opened ResInsight project")
         return input.resinsight

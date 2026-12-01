@@ -14,6 +14,6 @@ class LoadModel(Task[LoadModelInput, GridCase]):
 
     def run(self, input: LoadModelInput, ctx: ExecutionContext) -> GridCase:
         ctx.logger.info("Loading case from '%s'", input.path)
-        case = input.resinsight.value.project.load_case(input.path)
+        case = input.resinsight.value.project.load_case(str(input.path))
         ctx.logger.info("Loaded case '%s'", case.name)
         return GridCase(value=case)

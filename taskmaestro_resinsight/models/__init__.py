@@ -151,6 +151,15 @@ class LoadRegularSurfaceInput(BaseModel):
 
     resinsight: RipsInstance
     path: pathlib.Path = Field(description="Path to the regular surface file to load")
+    name: str | None = Field(
+        default=None,
+        min_length=1,
+        description="Name to give the surface; defaults to the file name",
+    )
+    if_exists: rips.NameConflictPolicy = Field(
+        default=rips.NameConflictPolicy.OVERWRITE,
+        description="How to handle an existing surface with the same name",
+    )
 
 
 class ImportGridPropertyInput(BaseModel):

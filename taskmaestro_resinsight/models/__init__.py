@@ -37,6 +37,10 @@ class RegularSurface(ObjectModel[rips.Surface]):
     """Loaded regular surface file."""
 
 
+class Polygon(ObjectModel[rips.Polygon]):
+    """Imported polygon."""
+
+
 class GridView(ObjectModel[rips.View]):
     """Grid view on a loaded Eclipse case."""
 
@@ -159,6 +163,26 @@ class LoadRegularSurfaceInput(BaseModel):
     if_exists: rips.NameConflictPolicy = Field(
         default=rips.NameConflictPolicy.OVERWRITE,
         description="How to handle an existing surface with the same name",
+    )
+
+
+class LoadPolygonInput(BaseModel):
+    """Input for LoadPolygon: RipsInstance + path from config."""
+
+    model_config = ConfigDict(arbitrary_types_allowed=True)
+
+    resinsight: RipsInstance
+    path: pathlib.Path = Field(
+        description="Path to the polygon file (*.pol, *.dat, *.txt, *.csv)"
+    )
+    name: str | None = Field(
+        default=None,
+        min_length=1,
+        description="Name of the polygon folder; defaults to the file name",
+    )
+    if_exists: rips.NameConflictPolicy = Field(
+        default=rips.NameConflictPolicy.OVERWRITE,
+        description="How to handle an existing polygon folder with the same name",
     )
 
 

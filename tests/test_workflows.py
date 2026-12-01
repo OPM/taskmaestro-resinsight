@@ -26,6 +26,7 @@ from taskmaestro_resinsight.export_completions import (
 from taskmaestro_resinsight.import_grid_property import ImportGridProperty
 from taskmaestro_resinsight.launch_resinsight import LaunchResInsight
 from taskmaestro_resinsight.load_model import LoadModel
+from taskmaestro_resinsight.load_polygon import LoadPolygon
 from taskmaestro_resinsight.load_regular_surface import LoadRegularSurface
 from taskmaestro_resinsight.load_well_path import LoadWellPath
 from taskmaestro_resinsight.open_project import OpenProject
@@ -49,6 +50,7 @@ EXPECTED_TASKS = {
     "resinsight.launch": LaunchResInsight,
     "resinsight.import_grid_property": ImportGridProperty,
     "resinsight.load_model": LoadModel,
+    "resinsight.load_polygon": LoadPolygon,
     "resinsight.load_regular_surface": LoadRegularSurface,
     "resinsight.load_well_path": LoadWellPath,
     "resinsight.open_project": OpenProject,

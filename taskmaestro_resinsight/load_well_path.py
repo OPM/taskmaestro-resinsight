@@ -15,6 +15,6 @@ class LoadWellPath(Task[LoadWellPathInput, WellPath]):
     def run(self, input: LoadWellPathInput, ctx: ExecutionContext) -> WellPath:
         ctx.logger.info("Loading well path from '%s'", input.path)
         collection = input.resinsight.value.project.well_path_collection()
-        wp = collection.import_well_path(file_name=input.path)
+        wp = collection.import_well_path(file_name=str(input.path))
         ctx.logger.info("Loaded well path '%s'", wp.name)
         return WellPath(value=wp)

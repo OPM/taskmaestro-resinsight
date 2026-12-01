@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
@@ -41,7 +42,7 @@ class TestOpenProject:
         model, _, project = mocked_instance
 
         result = OpenProject().run(
-            OpenProjectInput(resinsight=model, path="model.rsp"), ctx
+            OpenProjectInput(resinsight=model, path=Path("model.rsp")), ctx
         )
 
         assert result is model
@@ -59,10 +60,13 @@ class TestSaveProject:
     def test_name(self) -> None:
         assert SaveProject.name == "save_project"
 
-    @pytest.mark.parametrize("path", ["saved.rsp", ""])
+    @pytest.mark.parametrize(
+        ("path", "expected"), [(Path("saved.rsp"), "saved.rsp"), (None, "")]
+    )
     def test_run_saves_project_and_returns_instance(
         self,
-        path: str,
+        path: Path | None,
+        expected: str,
         ctx: ExecutionContext,
         mocked_instance: tuple[RipsInstance, Mock, Mock],
     ) -> None:
@@ -71,7 +75,7 @@ class TestSaveProject:
         result = SaveProject().run(SaveProjectInput(resinsight=model, path=path), ctx)
 
         assert result is model
-        project.save.assert_called_once_with(path)
+        project.save.assert_called_once_with(expected)
 
 
 class TestCloseProject:

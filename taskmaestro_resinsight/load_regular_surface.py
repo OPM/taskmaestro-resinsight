@@ -17,7 +17,7 @@ class LoadRegularSurface(Task[LoadRegularSurfaceInput, RegularSurface]):
     ) -> RegularSurface:
         ctx.logger.info("Loading regular surface from '%s'", input.path)
         surface = input.resinsight.value.project.surface_folder().import_surface(
-            file_name=input.path
+            file_name=str(input.path)
         )
         ctx.logger.info("Loaded regular surface")
         return RegularSurface(value=surface)

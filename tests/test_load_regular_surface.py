@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from taskmaestro import ExecutionContext
 
 from taskmaestro_resinsight.load_regular_surface import LoadRegularSurface
@@ -25,7 +27,7 @@ class TestLoadRegularSurface:
         result = LoadRegularSurface().run(
             LoadRegularSurfaceInput(
                 resinsight=rips_instance_model,
-                path=regular_surface_path,
+                path=Path(regular_surface_path),
             ),
             ctx,
         )

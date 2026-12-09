@@ -72,6 +72,13 @@ The package includes tasks for launching, connecting to, and exiting ResInsight;
 saving, and closing projects; loading cases, properties, surfaces, and well paths; creating
 and configuring grid views; and creating or exporting well completions.
 
+## Continuous integration
+
+CI tests branches and pull requests against the latest ResInsight dev build and its
+matching `rips` wheel from
+[resinsight-builds `dev-latest`](https://github.com/CeetronSolutions/resinsight-builds/releases/tag/dev-latest).
+Tagged releases (`v*`) are tested against the pinned ResInsight release.
+
 ## Running tests
 
 ```bash

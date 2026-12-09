@@ -2,6 +2,8 @@ name: Build and Test
 
 on:
   push:
+    branches: ["**"]
+    tags: ["v*"]
   pull_request:
 
 concurrency:
@@ -43,7 +45,22 @@ jobs:
             libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xkb1 \
             xvfb
 
+      - name: Download ResInsight dev build
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        run: |
+          base=https://github.com/CeetronSolutions/resinsight-builds/releases/download/dev-latest
+          curl -fL -o ResInsight-release.zip "$base/ResInsight-Ubuntu.zip"
+          curl -fL -o rips.whl "$base/rips.whl"
+          unzip -q ResInsight-release.zip -d resinsight-release
+          chmod +x resinsight-release/bin/ResInsight
+          # pip requires a versioned wheel filename; derive it from the wheel metadata
+          dist_info=$(unzip -Z1 rips.whl | grep -m1 -o '^rips-[^/]*\.dist-info')
+          wheel="${dist_info%.dist-info}-py3-none-any.whl"
+          mv rips.whl "$wheel"
+          python -m pip install --force-reinstall --no-deps "$wheel"
+
       - name: Download ResInsight release build
+        if: ${{ startsWith(github.ref, 'refs/tags/') }}
         run: |
           curl -fL -o ResInsight-release.zip \
             "https://github.com/OPM/ResInsight/releases/download/v2026.09.1/ResInsight-Ubuntu_24.04_gcc-v2026.09.1.zip"

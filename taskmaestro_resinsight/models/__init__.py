@@ -101,7 +101,7 @@ class OpenProjectInput(BaseModel):
     @field_validator("path", mode="before")
     @classmethod
     def _reject_empty_path(cls, value: object) -> object:
-        if value == "":
+        if str(value) in ("", "."):
             raise ValueError("path must not be empty")
         return value
 
@@ -114,6 +114,13 @@ class SaveProjectInput(BaseModel):
         default=None,
         description="Destination .rsp path; omit to save to the current project file",
     )
+
+    @field_validator("path", mode="before")
+    @classmethod
+    def _reject_empty_path(cls, value: object) -> object:
+        if value is not None and str(value) in ("", "."):
+            raise ValueError("omit path to save to the current project file")
+        return value
 
 
 class ExitResult(BaseModel):

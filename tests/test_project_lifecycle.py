@@ -77,6 +77,14 @@ class TestSaveProject:
         assert result is model
         project.save.assert_called_once_with(expected)
 
+    @pytest.mark.parametrize("path", ["", Path("")])
+    def test_rejects_empty_path(
+        self, path: str | Path, mocked_instance: tuple[RipsInstance, Mock, Mock]
+    ) -> None:
+        model, _, _ = mocked_instance
+        with pytest.raises(ValidationError):
+            SaveProjectInput(resinsight=model, path=path)
+
 
 class TestCloseProject:
     def test_name(self) -> None:

@@ -13,7 +13,7 @@ class SaveProject(Task[SaveProjectInput, RipsInstance]):
     name = "save_project"
 
     def run(self, input: SaveProjectInput, ctx: ExecutionContext) -> RipsInstance:
-        destination = str(input.path) if input.path else ""
+        destination = str(input.path) if input.path is not None else ""
         ctx.logger.info(
             "Saving ResInsight project to %s",
             destination or "the current project file",

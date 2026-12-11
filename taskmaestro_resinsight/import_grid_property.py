@@ -14,6 +14,8 @@ class ImportGridProperty(Task[ImportGridPropertyInput, GridCase]):
 
     def run(self, input: ImportGridPropertyInput, ctx: ExecutionContext) -> GridCase:
         ctx.logger.info("Loading grid properties from '%s'", input.paths)
-        imported = input.grid_case.value.import_properties(file_names=input.paths)
+        imported = input.grid_case.value.import_properties(
+            file_names=[str(path) for path in input.paths]
+        )
         ctx.logger.info("Loaded grid properties: %s", imported.values)
         return GridCase(value=input.grid_case.value)

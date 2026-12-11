@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import datetime
+import pathlib
 from typing import Literal
 
 import rips
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from taskmaestro import ObjectModel
 
 
@@ -88,24 +89,38 @@ class LoadModelInput(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True)
 
     resinsight: RipsInstance
-    path: str = Field(description="Path to the .EGRID file to load")
+    path: pathlib.Path = Field(description="Path to the .EGRID file to load")
 
 
 class OpenProjectInput(BaseModel):
     """Input for opening a ResInsight project file."""
 
     resinsight: RipsInstance
-    path: str = Field(min_length=1, description="Path to the .rsp project file")
+    path: pathlib.Path = Field(description="Path to the .rsp project file")
+
+    @field_validator("path", mode="before")
+    @classmethod
+    def _reject_empty_path(cls, value: object) -> object:
+        if str(value) in ("", "."):
+            raise ValueError("path must not be empty")
+        return value
 
 
 class SaveProjectInput(BaseModel):
     """Input for saving the current ResInsight project."""
 
     resinsight: RipsInstance
-    path: str = Field(
-        default="",
-        description="Destination .rsp path; empty saves to the current project file",
+    path: pathlib.Path | None = Field(
+        default=None,
+        description="Destination .rsp path; omit to save to the current project file",
     )
+
+    @field_validator("path", mode="before")
+    @classmethod
+    def _reject_empty_path(cls, value: object) -> object:
+        if value is not None and str(value) in ("", "."):
+            raise ValueError("omit path to save to the current project file")
+        return value
 
 
 class ExitResult(BaseModel):
@@ -121,7 +136,9 @@ class LoadWellPathInput(BaseModel):
 
     resinsight: RipsInstance
     grid_case: GridCase
-    path: str = Field(description="Path to the .dev well-trajectory file to load")
+    path: pathlib.Path = Field(
+        description="Path to the .dev well-trajectory file to load"
+    )
     well_key: str = Field(default="", description="Key for mapped well-path imports")
 
 
@@ -140,7 +157,7 @@ class LoadRegularSurfaceInput(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True)
 
     resinsight: RipsInstance
-    path: str = Field(description="Path to the regular surface file to load")
+    path: pathlib.Path = Field(description="Path to the regular surface file to load")
 
 
 class ImportGridPropertyInput(BaseModel):
@@ -150,7 +167,9 @@ class ImportGridPropertyInput(BaseModel):
 
     resinsight: RipsInstance
     grid_case: GridCase
-    paths: list[str] = Field(description="Paths to grid property files to load")
+    paths: list[pathlib.Path] = Field(
+        description="Paths to grid property files to load"
+    )
 
 
 class AddPerforationInput(BaseModel):

@@ -5,7 +5,7 @@ from __future__ import annotations
 from taskmaestro import ExecutionContext
 
 from taskmaestro_resinsight.models import GridCase, RipsInstance, SelectEclipseCaseInput
-from taskmaestro_resinsight.select_eclipse_case import SelectEclipseCase
+from taskmaestro_resinsight.project.select_eclipse_case import SelectEclipseCase
 
 
 class TestSelectEclipseCase:

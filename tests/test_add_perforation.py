@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from taskmaestro import ExecutionContext
 
-from taskmaestro_resinsight.add_perforation import AddPerforation
+from taskmaestro_resinsight.completion.add_perforation import AddPerforation
 from taskmaestro_resinsight.models import (
     AddPerforationInput,
     PerforationOutput,

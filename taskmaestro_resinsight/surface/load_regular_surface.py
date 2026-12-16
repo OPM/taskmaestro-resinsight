@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from taskmaestro import ExecutionContext, Task
 
-from .models import LoadRegularSurfaceInput, RegularSurface
+from ..models import LoadRegularSurfaceInput, RegularSurface
 
 
 class LoadRegularSurface(Task[LoadRegularSurfaceInput, RegularSurface]):

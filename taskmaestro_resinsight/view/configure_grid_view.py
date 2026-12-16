@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from taskmaestro import ExecutionContext, Task
 
-from .models import ConfigureGridViewInput, GridView
+from ..models import ConfigureGridViewInput, GridView
 
 
 class ConfigureGridView(Task[ConfigureGridViewInput, GridView]):

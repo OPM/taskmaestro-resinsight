@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from taskmaestro import ExecutionContext, Task
 
-from .models import OpenProjectInput, RipsInstance
+from ..models import OpenProjectInput, RipsInstance
 
 
 class OpenProject(Task[OpenProjectInput, RipsInstance]):

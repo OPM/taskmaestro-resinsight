@@ -2,11 +2,11 @@
 
 from taskmaestro import Workflow
 
-from .add_perforation import AddPerforation
-from .connect_to_resinsight import ConnectToResInsight
-from .export_completions import ExportCompletions
-from .select_eclipse_case import SelectEclipseCase
-from .select_well_path import SelectWellPath
+from .app.connect_to_resinsight import ConnectToResInsight
+from .completion.add_perforation import AddPerforation
+from .completion.export_completions import ExportCompletions
+from .project.select_eclipse_case import SelectEclipseCase
+from .wellpath.select_well_path import SelectWellPath
 
 # Entry points resolve objects rather than calling factories. Keeping the workflow
 # as a module-level object also makes its input/output graph available to discovery

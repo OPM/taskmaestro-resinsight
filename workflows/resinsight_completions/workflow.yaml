@@ -9,39 +9,39 @@
 workflow:
   name: resinsight_completions
   tasks:
-    - task: resinsight.connect
-    - task: resinsight.select_eclipse_case
+    - task: resinsight.app.connect
+    - task: resinsight.project.select_eclipse_case
       depends_on:
-        resinsight: resinsight.connect
+        resinsight: resinsight.app.connect
       config_fields: [case]
-    - task: resinsight.select_well_path
+    - task: resinsight.wellpath.select_well_path
       name: select_well_path_1
       depends_on:
-        resinsight: resinsight.connect
-        grid_case: resinsight.select_eclipse_case
+        resinsight: resinsight.app.connect
+        grid_case: resinsight.project.select_eclipse_case
       config_fields: [well_path]
-    - task: resinsight.select_well_path
+    - task: resinsight.wellpath.select_well_path
       name: select_well_path_2
       depends_on:
-        resinsight: resinsight.connect
-        grid_case: resinsight.select_eclipse_case
+        resinsight: resinsight.app.connect
+        grid_case: resinsight.project.select_eclipse_case
       config_fields: [well_path]
-    - task: resinsight.add_perforation
+    - task: resinsight.completion.add_perforation
       name: add_perf_1
       depends_on:
-        resinsight: resinsight.connect
+        resinsight: resinsight.app.connect
         well_path: select_well_path_1
       config_fields: [event_date, start_md, end_md]
-    - task: resinsight.add_perforation
+    - task: resinsight.completion.add_perforation
       name: add_perf_2
       depends_on:
-        resinsight: resinsight.connect
+        resinsight: resinsight.app.connect
         well_path: select_well_path_2
       config_fields: [event_date, start_md, end_md]
-    - task: resinsight.export_completions
+    - task: resinsight.completion.export_completions
       depends_on:
-        resinsight: resinsight.connect
-        grid_case: resinsight.select_eclipse_case
+        resinsight: resinsight.app.connect
+        grid_case: resinsight.project.select_eclipse_case
         perforation_1: add_perf_1
         perforation_2: add_perf_2
       config_fields: [event_date, export_path]

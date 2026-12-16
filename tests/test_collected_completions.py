@@ -7,14 +7,16 @@ from unittest.mock import Mock, patch
 from taskmaestro.dependencies import CollectionRef
 from taskmaestro.yaml_config import _load_workflow_only
 
-from taskmaestro_resinsight.add_full_length_perforation import (
+from taskmaestro_resinsight.completion.add_full_length_perforation import (
     AddFullLengthPerforation,
     AddFullLengthPerforationInput,
     AddFullLengthPerforations,
     AddFullLengthPerforationsInput,
 )
-from taskmaestro_resinsight.add_perforation import AddPerforation
-from taskmaestro_resinsight.export_completions import ExportCollectedCompletions
+from taskmaestro_resinsight.completion.add_perforation import AddPerforation
+from taskmaestro_resinsight.completion.export_completions import (
+    ExportCollectedCompletions,
+)
 from taskmaestro_resinsight.models import PerforationOutput, RipsInstance, WellPath
 
 EXAMPLE = (

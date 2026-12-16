@@ -41,7 +41,7 @@ from taskmaestro import (
 print(
     sorted(name for name in registered_task_names() if name.startswith("resinsight."))
 )
-# ['resinsight.add_perforation', 'resinsight.connect', ...]
+# ['resinsight.completion.add_perforation', 'resinsight.app.connect', ...]
 
 print(registered_workflow_names())
 # {'resinsight.completions'}
@@ -51,7 +51,7 @@ print(workflow.to_mermaid())
 ```
 
 The example in `workflows/resinsight_completions/workflow.yaml` also uses entry-point
-identifiers such as `resinsight.connect` in its `task:` and `depends_on:` fields. It can
+identifiers such as `resinsight.app.connect` in its `task:` and `depends_on:` fields. It can
 be loaded normally after installation:
 
 ```python

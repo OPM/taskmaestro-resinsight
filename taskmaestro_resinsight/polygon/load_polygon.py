@@ -5,7 +5,7 @@ from __future__ import annotations
 import rips
 from taskmaestro import ExecutionContext, Task
 
-from .models import LoadPolygonInput, Polygon
+from ..models import LoadPolygonInput, Polygon
 
 
 class LoadPolygon(Task[LoadPolygonInput, Polygon]):

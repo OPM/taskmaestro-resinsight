@@ -8,12 +8,12 @@ import pytest
 import rips
 from taskmaestro import ExecutionContext
 
-from taskmaestro_resinsight.load_regular_surface import LoadRegularSurface
 from taskmaestro_resinsight.models import (
     LoadRegularSurfaceInput,
     RegularSurface,
     RipsInstance,
 )
+from taskmaestro_resinsight.surface.load_regular_surface import LoadRegularSurface
 
 
 class TestLoadRegularSurface:

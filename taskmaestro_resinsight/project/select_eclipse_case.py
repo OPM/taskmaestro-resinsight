@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from taskmaestro import ExecutionContext, Task
 
-from .models import GridCase, SelectEclipseCaseInput
+from ..models import GridCase, SelectEclipseCaseInput
 
 
 class SelectEclipseCase(Task[SelectEclipseCaseInput, GridCase]):

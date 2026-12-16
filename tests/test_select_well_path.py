@@ -10,7 +10,7 @@ from taskmaestro_resinsight.models import (
     SelectWellPathInput,
     WellPath,
 )
-from taskmaestro_resinsight.select_well_path import SelectWellPath
+from taskmaestro_resinsight.wellpath.select_well_path import SelectWellPath
 
 
 class TestSelectWellPath:

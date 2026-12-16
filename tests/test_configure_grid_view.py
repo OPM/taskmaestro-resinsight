@@ -9,8 +9,8 @@ import rips
 from pydantic import ValidationError
 from taskmaestro import ExecutionContext
 
-from taskmaestro_resinsight.configure_grid_view import ConfigureGridView
 from taskmaestro_resinsight.models import ConfigureGridViewInput, GridView
+from taskmaestro_resinsight.view.configure_grid_view import ConfigureGridView
 
 
 class TestConfigureGridView:

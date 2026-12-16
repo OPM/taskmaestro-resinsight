@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from taskmaestro import ExecutionContext
 
-from taskmaestro_resinsight.launch_resinsight import (
+from taskmaestro_resinsight.app.launch_resinsight import (
     LaunchResInsight,
     LaunchResInsightInput,
 )

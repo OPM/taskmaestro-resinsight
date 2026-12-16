@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from taskmaestro import ExecutionContext, Task
 
-from .models import SelectWellPathInput, WellPath
+from ..models import SelectWellPathInput, WellPath
 
 
 class SelectWellPath(Task[SelectWellPathInput, WellPath]):

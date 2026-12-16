@@ -5,7 +5,7 @@ from __future__ import annotations
 import rips
 from taskmaestro import ExecutionContext, Task
 
-from .models import CreateWellPathInput, WellPath
+from ..models import CreateWellPathInput, WellPath
 
 
 class CreateWellPath(Task[CreateWellPathInput, WellPath]):

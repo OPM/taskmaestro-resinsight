@@ -5,14 +5,14 @@ from __future__ import annotations
 import rips
 from taskmaestro import ExecutionContext
 
-from taskmaestro_resinsight.import_grid_property import ImportGridProperty
-from taskmaestro_resinsight.load_model import LoadModel
 from taskmaestro_resinsight.models import (
     GridCase,
     ImportGridPropertyInput,
     LoadModelInput,
     RipsInstance,
 )
+from taskmaestro_resinsight.project.import_grid_property import ImportGridProperty
+from taskmaestro_resinsight.project.load_model import LoadModel
 
 
 class TestImportGridProperty:

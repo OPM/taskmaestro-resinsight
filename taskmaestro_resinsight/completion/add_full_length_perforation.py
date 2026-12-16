@@ -8,8 +8,8 @@ import math
 from pydantic import BaseModel
 from taskmaestro import ExecutionContext, Task
 
+from ..models import AddPerforationInput, PerforationOutput, RipsInstance, WellPath
 from .add_perforation import AddPerforation
-from .models import AddPerforationInput, PerforationOutput, RipsInstance, WellPath
 
 
 class AddFullLengthPerforationInput(BaseModel):

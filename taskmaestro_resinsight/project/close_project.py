@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from taskmaestro import ExecutionContext, Task
 
-from .models import RipsInstance
+from ..models import RipsInstance
 
 
 class CloseProject(Task[RipsInstance, RipsInstance]):

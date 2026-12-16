@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from taskmaestro import ExecutionContext, Task
 
-from .models import ExitResult, RipsInstance
+from ..models import ExitResult, RipsInstance
 
 
 class ExitResInsight(Task[RipsInstance, ExitResult]):

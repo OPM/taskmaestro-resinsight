@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from taskmaestro import ExecutionContext, Task
 
-from .models import GridCase, ImportGridPropertyInput
+from ..models import GridCase, ImportGridPropertyInput
 
 
 class ImportGridProperty(Task[ImportGridPropertyInput, GridCase]):

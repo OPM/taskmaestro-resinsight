@@ -23,9 +23,9 @@ values (as with `resinsight_completions`) before running with ResInsight.
 To use the single-well task with one selected or imported `WellPath`:
 
 ```yaml
-- task: resinsight.add_full_length_perforation
+- task: resinsight.completion.add_full_length_perforation
   depends_on:
-    resinsight: resinsight.connect
+    resinsight: resinsight.app.connect
     well_path: select_well_path_1
   config_fields: [event_date]
 ```

@@ -10,16 +10,16 @@ import rips
 from pydantic import ValidationError
 from taskmaestro import ExecutionContext
 
-from taskmaestro_resinsight.close_project import CloseProject
-from taskmaestro_resinsight.exit_resinsight import ExitResInsight
+from taskmaestro_resinsight.app.exit_resinsight import ExitResInsight
 from taskmaestro_resinsight.models import (
     ExitResult,
     OpenProjectInput,
     RipsInstance,
     SaveProjectInput,
 )
-from taskmaestro_resinsight.open_project import OpenProject
-from taskmaestro_resinsight.save_project import SaveProject
+from taskmaestro_resinsight.project.close_project import CloseProject
+from taskmaestro_resinsight.project.open_project import OpenProject
+from taskmaestro_resinsight.project.save_project import SaveProject
 
 
 @pytest.fixture

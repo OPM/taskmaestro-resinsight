@@ -9,8 +9,8 @@ import pytest
 import rips
 from taskmaestro import ExecutionContext
 
-from taskmaestro_resinsight.load_polygon import LoadPolygon
 from taskmaestro_resinsight.models import LoadPolygonInput, Polygon, RipsInstance
+from taskmaestro_resinsight.polygon.load_polygon import LoadPolygon
 
 
 @pytest.fixture

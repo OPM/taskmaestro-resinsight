@@ -7,7 +7,7 @@ import os
 import rips
 from taskmaestro import EmptyConfig, ExecutionContext
 
-from taskmaestro_resinsight.connect_to_resinsight import ConnectToResInsight
+from taskmaestro_resinsight.app.connect_to_resinsight import ConnectToResInsight
 from taskmaestro_resinsight.models import RipsInstance
 
 

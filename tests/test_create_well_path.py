@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from taskmaestro import ExecutionContext
 
-from taskmaestro_resinsight.create_well_path import CreateWellPath
 from taskmaestro_resinsight.models import (
     CreateWellPathInput,
     RipsInstance,
     Vec3,
     WellPath,
 )
+from taskmaestro_resinsight.wellpath.create_well_path import CreateWellPath
 
 
 class TestCreateWellPath:

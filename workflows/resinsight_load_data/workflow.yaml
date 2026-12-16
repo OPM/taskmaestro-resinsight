@@ -2,19 +2,19 @@
 
 workflow:
   name: resinsight_load_data
-  result_task: resinsight.import_grid_property
+  result_task: resinsight.project.import_grid_property
   tasks:
-    - task: resinsight.connect
-    - task: resinsight.load_model
+    - task: resinsight.app.connect
+    - task: resinsight.project.load_model
       depends_on:
-        resinsight: resinsight.connect
+        resinsight: resinsight.app.connect
       config_fields: [path]
-    - task: resinsight.import_grid_property
+    - task: resinsight.project.import_grid_property
       depends_on:
-        resinsight: resinsight.connect
-        grid_case: resinsight.load_model
+        resinsight: resinsight.app.connect
+        grid_case: resinsight.project.load_model
       config_fields: [paths]
-    - task: resinsight.load_regular_surface
+    - task: resinsight.surface.load_regular_surface
       depends_on:
-        resinsight: resinsight.connect
+        resinsight: resinsight.app.connect
       config_fields: [path]
